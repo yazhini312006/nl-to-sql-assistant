@@ -53,14 +53,14 @@ def render_chart(df: pd.DataFrame, chart_type: str) -> None:
 
     if chart_type == "line":
         fig = px.line(df, x=x_col, y=y_col, markers=True, title=f"{y_col.replace('_', ' ').title()} Over {x_col.replace('_', ' ').title()}")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     elif chart_type == "pie":
         fig = px.pie(df, names=x_col, values=y_col, hole=0.4, title=f"{y_col.replace('_', ' ').title()} by {x_col.replace('_', ' ').title()}")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     elif chart_type == "bar":
         fig = px.bar(df, x=x_col, y=y_col, color=x_col, title=f"{y_col.replace('_', ' ').title()} by {x_col.replace('_', ' ').title()}")
         fig.update_layout(showlegend=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 def main() -> None:
@@ -111,7 +111,7 @@ def main() -> None:
         st.divider()
         st.header("💡 Sample Questions")
         for sample in SAMPLE_QUESTIONS:
-            if st.button(sample, use_container_width=True):
+            if st.button(sample, width="stretch"):
                 st.session_state.question_input = sample
 
     question = st.text_input(
@@ -149,7 +149,7 @@ def main() -> None:
         render_chart(latest.dataframe, latest.chart_type)
 
         st.subheader("Query Results")
-        st.dataframe(latest.dataframe, use_container_width=True)
+        st.dataframe(latest.dataframe, width="stretch")
 
         csv_bytes = latest.dataframe.to_csv(index=False).encode("utf-8")
         st.download_button(
